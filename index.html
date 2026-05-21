@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Naomi Bastidas - Ingeniería Comercial</title>
+    <style>
+        /* Paleta de colores: Negro absoluto, gris oscuro, borgoña/vino profundo y acentos rosa viejo/fucsia apagado */
+        :root {
+            --bg-main: #0a0a0a;
+            --bg-card: #141414;
+            --text-primary: #ffffff;
+            --text-secondary: #b3b3b3;
+            --accent-burgundy: #581825;
+            --accent-pink: #d4a5b8;
+            --accent-pink-muted: #8c6273;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-primary);
+            font-family: 'Arial', sans-serif;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* Tipografías Editoriales */
+        h1, h2, h3 {
+            font-family: 'Georgia', serif;
+            font-weight: 400;
+        }
+
+        /* Menú de Navegación Fijo Minimalista */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 20px 5%;
+            background: rgba(10, 10, 10, 0.85);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        nav .logo {
+            font-size: 1.1rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--text-primary);
+            font-weight: bold;
+        }
+
+        nav .logo span {
+            color: var(--accent-pink);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        nav ul li a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: color 0.3s ease;
+        }
+
+        nav ul li a:hover {
+            color: var(--accent-pink);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Estructura de Secciones Amplias */
+        section {
+            padding: 140px 8% 80px 8%;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+        }
+
+        /* 1. SECCIÓN INICIO - Estilo Editorial de Revista */
+        #inicio {
+            background: linear-gradient(135deg, #0f0a0c 0%, #050505 100%);
+            align-items: flex-start;
+        }
+
+        .hero-title-container {
+            max-width: 800px;
+        }
+
+        .hero-title-container h1 {
+            font-size: 5.5rem;
+            line-height: 1.05;
+            letter-spacing: -2px;
+            color: var(--text-primary);
+            margin-bottom: 25px;
+        }
+
+        .hero-title-container h1 span.accent {
+            color: transparent;
+            -webkit-text-stroke: 1px var(--accent-pink);
+            display: block;
+        }
+
+        .subtitle-badge {
+            display: inline-block;
+            padding: 6px 16px;
+            background-color: var(--accent-burgundy);
+            color: var(--accent-pink);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            border-radius: 50px;
+            margin-bottom: 30px;
+            border: 1px solid rgba(212, 165, 184, 0.2);
+        }
+
+        .hero-description {
+            font-size: 1.25rem;
+            color: var(--text-secondary);
+            font-family: 'Georgia', serif;
+            font-style: italic;
+            max-width: 600px;
+            border-left: 2px solid var(--accent-pink);
+            padding-left: 20px;
+            margin-top: 20px;
+        }
+
+        /* 2. SECCIÓN SOBRE MÍ */
+        .section-title {
+            font-size: 2.8rem;
+            margin-bottom: 40px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 60px;
+            height: 2px;
+            background-color: var(--accent-pink);
+        }
+
+        .editorial-text {
+            font-size: 1.25rem;
+            color: var(--text-secondary);
+            max-width: 850px;
+            text-align: justify;
+        }
+
+        /* 3. LA CARRERA */
+        #carrera {
+            background: linear-gradient(180deg, var(--bg-main) 0%, #11090b 100%);
+        }
+
+        .carrera-highlight {
+            font-size: 1.6rem;
+            color: var(--accent-pink);
+            margin-bottom: 30px;
+            font-family: 'Georgia', serif;
+            max-width: 850px;
+        }
+
+        /* 4. UNIVERSIDAD */
+        .uni-card {
+            background-color: var(--bg-card);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 45px;
+            border-radius: 4px;
+            position: relative;
+            max-width: 850px;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.5);
+        }
+
+        .uni-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(to bottom, var(--accent-burgundy), var(--accent-pink));
+        }
+
+        .uni-card h3 {
+            font-size: 2.2rem;
+            color: var(--text-primary);
+            margin-bottom: 25px;
+            letter-spacing: 1px;
+        }
+
+        /* 5. PENSUM INTERACTIVO (Deslizamiento de Datos) */
+        .pensum-slider-container {
+            width: 100%;
+            max-width: 850px;
+            margin-top: 30px;
+        }
+
+        .pensum-row {
+            background-color: var(--bg-card);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            margin-bottom: 15px;
+            border-radius: 4px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .pensum-row:hover {
+            border-color: var(--accent-pink-muted);
+            transform: translateX(5px);
+        }
+
+        .pensum-header {
+            padding: 22px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        .pensum-year {
+            font-size: 1.1rem;
+            color: var(--accent-pink);
+            font-family: 'Georgia', serif;
+            font-weight: bold;
+        }
+
+        .pensum-title {
+            color: var(--text-primary);
+            font-size: 1.1rem;
+        }
+
+        .pensum-content {
+            padding: 0 30px;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s cubic-bezier(0, 1, 0, 1), padding 0.3s ease;
+            background-color: #0f0f0f;
+            color: var(--text-secondary);
+            font-size: 1rem;
+        }
+
+        .pensum-row.active .pensum-content {
+            max-height: 200px;
+            padding: 20px 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .pensum-toggle-btn {
+            color: var(--accent-pink);
+            font-size: 1.4rem;
+            transition: transform 0.3s ease;
+        }
+
+        .pensum-row.active .pensum-toggle-btn {
+            transform: rotate(45deg);
+        }
+
+        .link-button {
+            display: inline-block;
+            margin-top: 35px;
+            padding: 14px 28px;
+            background-color: transparent;
+            color: var(--text-primary);
+            border: 1px solid var(--accent-pink);
+            text-decoration: none;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+            transition: all 0.3s ease;
+        }
+
+        .link-button:hover {
+            background-color: var(--accent-pink);
+            color: var(--bg-main);
+            box-shadow: 0 0 20px rgba(212, 165, 184, 0.4);
+        }
+
+        /* 6. VISIÓN FUTURA */
+        #vision {
+            background: linear-gradient(180deg, var(--bg-main) 0%, #0d0608 100%);
+            text-align: center;
+            align-items: center;
+        }
+
+        .vision-container {
+            max-width: 800px;
+        }
+
+        .vision-quote {
+            font-size: 2.4rem;
+            line-height: 1.4;
+            color: var(--text-primary);
+            margin-bottom: 40px;
+        }
+
+        .vision-quote span {
+            color: var(--accent-pink);
+            font-style: italic;
+        }
+
+        .footer-credits {
+            margin-top: 100px;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: rgba(255,255,255,0.15);
+        }
+
+        @media (max-width: 768px) {
+            .hero-title-container h1 { font-size: 3.8rem; }
+            .section-title { font-size: 2.2rem; }
+            .pensum-header { flex-direction: column; align-items: flex-start; gap: 10px; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">NB<span>.</span></div>
+        <ul>
+            <li><a href="#inicio">Inicio</a></li>
+            <li><a href="#sobre-mi">Sobre Mí</a></li>
+            <li><a href="#carrera">Carrera</a></li>
+            <li><a href="#universidad">Universidad</a></li>
+            <li><a href="#pensum">Pensum</a></li>
+            <li><a href="#vision">Visión</a></li>
+        </ul>
+    </nav>
+
+    <section id="inicio">
+        <div class="hero-title-container">
+            <div class="subtitle-badge">Portafolio Académico Profesional</div>
+            <h1>NAOMI<br><span class="accent">BASTIDAS</span></h1>
+            <div class="hero-description">
+                Licenciatura en Ingeniería Comercial
+            </div>
+        </div>
+    </section>
+
+    <section id="sobre-mi">
+        <h2 class="section-title">Sobre Mí</h2>
+        <div class="editorial-text">
+            <p>Soy Naomi Bastidas, actualmente en la etapa final del bachillerato. A lo largo de mis experiencias y aprendizajes he descubierto mi interés por la creatividad, la iniciativa y el desarrollo de ideas propias.</p>
+            <br>
+            <p>Me motiva la posibilidad de transformar ideas en proyectos reales y aportar orientación a quienes buscan estructurar sus propuestas. Considero importante la innovación constante, ya que en un entorno cambiante cada proyecto necesita dirección, claridad y una correcta ejecución.</p>
+        </div>
+    </section>
+
+    <section id="carrera">
+        <h2 class="section-title">La Carrera</h2>
+        <div class="carrera-highlight">
+            Licenciatura en Dirección y Gestión Empresarial
+        </div>
+        <div class="editorial-text">
+            <p>He elegido la Licenciatura en Dirección y Gestión Empresarial porque me interesa comprender cómo se estructuran y desarrollan las ideas dentro de un entorno organizacional. Me atrae la posibilidad de participar en la construcción y guía de proyectos, ayudando a que las ideas no se queden solo en conceptos, sino que puedan convertirse en resultados concretos y sostenibles.</p>
+            <br>
+            <p>Esta carrera ofrece amplias oportunidades por su versatilidad dentro del mundo de los negocios, permitiendo desenvolververse tanto en empresas privadas como en el desarrollo de proyectos propios.</p>
+            <br>
+            <p>Además, tiene un papel fundamental en el desarrollo económico, ya que las empresas dependen de una buena gestión para crecer, mantenerse competitivas y adaptarse a los cambios del mercado.</p>
+        </div>
+    </section>
+
+    <section id="universidad">
+        <h2 class="section-title">Opciones de Universidad</h2>
+        <div class="uni-card">
+            <h3>Instituto Tecnológico de Santo Domingo (INTEC)</h3>
+            <p class="editorial-text" style="font-size: 1.2rem;">
+                Mi elección académica está dirigida al Instituto Técnico Tecnológico de Santo Domingo (INTEC), debido a su enfoque en la excelencia académica y la formación de profesionales con visión analítica e innovadora. Me interesa formar parte de una institución que impulse el pensamiento crítico y el desarrollo de habilidades aplicadas al mundo empresarial.
+            </p>
+        </div>
+    </section>
+
+    <section id="pensum">
+        <h2 class="section-title">Plan de Estudio</h2>
+        <p class="editorial-text" style="margin-bottom: 20px;">Haz clic en cada bloque curricular para deslizar y expandir las áreas clave de enfoque estratégico en Ingeniería Comercial:</p>
+        
+        <div class="pensum-slider-container">
+            <div class="pensum-row active" onclick="togglePensum(this)">
+                <div class="pensum-header">
+                    <span class="pensum-year">Ciclo 01</span>
+                    <span class="pensum-title">Fundamentos Analíticos y Matemáticos</span>
+                    <span class="pensum-toggle-btn">+</span>
+                </div>
+                <div class="pensum-content">
+                    Introducción al modelado económico, álgebra empresarial, análisis cuantitativo inicial y fundamentos de las estructuras de mercado y organizaciones corporativas sostenibles.
+                </div>
+            </div>
+
+            <div class="pensum-row" onclick="togglePensum(this)">
+                <div class="pensum-header">
+                    <span class="pensum-year">Ciclo 02</span>
+                    <span class="pensum-title">Estrategia Comercial y Finanzas Avanzadas</span>
+                    <span class="pensum-toggle-btn">+</span>
+                </div>
+                <div class="pensum-content">
+                    Estudios de ingeniería económica, contabilidad gerencial, investigación de mercados de lujo y optimización financiera para el correcto desarrollo de modelos de negocios y franquicias.
+                </div>
+            </div>
+
+            <div class="pensum-row" onclick="togglePensum(this)">
+                <div class="pensum-header">
+                    <span class="pensum-year">Ciclo 03</span>
+                    <span class="pensum-title">Gestión de Operaciones, Logística y Proyectos</span>
+                    <span class="pensum-toggle-btn">+</span>
+                </div>
+                <div class="pensum-content">
+                    Formulación y evaluación rigurosa de proyectos empresariales, cadenas de suministro globales, control estadístico de procesos de calidad y toma de decisiones corporativas basadas en analítica de datos.
+                </div>
+            </div>
+        </div>
+
+        <div>
+            <a href="https://www.intec.edu.do/oferta-academica/grado/economia-y-negocios/item/licenciatura-en-ingenieria-comercial#flipbook-6a0e8ec51035a_content/1/" target="_blank" class="link-button">
+                Ver Pensum Oficial en INTEC →
+            </a>
+        </div>
+    </section>
+
+    <section id="vision">
+        <div class="vision-container">
+            <h2 class="section-title" style="margin-bottom: 60px;">Visión Futura</h2>
+            <p class="vision-quote">
+                "Desarrollarme en el área de la <span>Ingeniería Comercial</span>, aplicando estrategias que contribuyan al crecimiento de empresas y proyectos, con el objetivo de aportar soluciones innovadoras dentro del mundo de los negocios."
+            </p>
+            <p class="editorial-text" style="text-align: center; max-width: 750px; margin: 0 auto; font-size: 1.2rem;">
+                Aspiro a impulsar iniciativas que permitan a las empresas organizar y fortalecer sus ideas, transformándolas en proyectos sostenibles que generen nuevas oportunidades, promuevan el desarrollo económico y aporten valor al entorno en el que se desarrollan.
+            </p>
+        </div>
+        <div class="footer-credits">
+            Naomi Bastidas &copy; 2026 &bull; Portafolio de Negocios
+        </div>
+    </section>
+
+    <script>
+        function togglePensum(element) {
+            const rows = document.querySelectorAll('.pensum-row');
+            rows.forEach(row => {
+                if (row !== element) {
+                    row.classList.remove('active');
+                }
+            });
+            element.classList.toggle('active');
+        }
+    </script>
+</body>
+</html>
